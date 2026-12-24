@@ -19,6 +19,10 @@ For me, a civilizationist is anyone who advances a civilization, even if they on
 
 The idea in *Foundation* that hit me most was psychohistory. In the novels, the mathematician Hari Seldon creates a science that can predict the future of whole societies. It cannot tell you what one person will do, but it can show where millions of people are heading.
 
+I see the same idea in security. One login or one small payment tells you almost nothing. Look at thousands of them together and a pattern can appear, and that pattern may be an attack.
+
+That is the thinking I want to bring to Seldrex: learn where weaknesses are likely to appear, notice an attack while it is still taking shape, and help stop it before people lose money. No one can predict every attack. But like Seldon, we can study the patterns and prepare.
+
 ## Art: the names I choose
 
 For me, art is creativity. It shows in how I name my startups, how they look and how they feel.
