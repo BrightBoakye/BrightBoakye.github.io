@@ -74,6 +74,7 @@ params:
     palette: true    # command palette (/ or Ctrl+K)
     background: true # grid and scanlines
     cursor: true     # grid lights up near the mouse (needs background)
+    star: true       # star-shaped mouse pointer
     hover: true      # glow and scramble on links
     reveal: true     # sections appear while scrolling
     easteregg: true  # Konami code, or "sudo hire bright" in the palette

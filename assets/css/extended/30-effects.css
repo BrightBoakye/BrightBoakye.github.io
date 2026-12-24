@@ -25,6 +25,11 @@
 }
 @keyframes drift { to { transform: translateY(40px); } }
 
+/* ---- star mouse pointer. The normal pointer is used if the picture cannot load ---- */
+html[data-fx~="star"] { cursor: url("/cursors/star.png") 16 16, auto; cursor: image-set(url("/cursors/star.png") 1x, url("/cursors/star-2x.png") 2x) 16 16, auto; }
+html[data-fx~="star"] :is(a, button, summary, label):not(.img-full) { cursor: url("/cursors/star-link.png") 16 16, pointer; cursor: image-set(url("/cursors/star-link.png") 1x, url("/cursors/star-link-2x.png") 2x) 16 16, pointer; }
+html[data-fx~="star"] :is(input, .post-content p, .post-content li, .post-content pre) { cursor: text; }
+
 /* ---- glitch name ---- */
 .glitch { position: relative; display: inline-block; }
 .glitch::before, .glitch::after {

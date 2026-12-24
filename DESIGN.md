@@ -53,6 +53,7 @@ In `hugo.yaml`, under `params.effects`, set any of these to `true` or `false`:
 | `palette` | Command palette: `/`, Ctrl+K or the terminal icon |
 | `background` | Grid and scanlines |
 | `cursor` | Grid lights up near the mouse. Needs `background`. Never runs on touch screens |
+| `star` | Star-shaped mouse pointer: cyan, and yellow over links. Pictures are in `static/cursors/` |
 | `hover` | Glow and quick text scramble on links |
 | `reveal` | Sections appear while scrolling. Post text is never hidden |
 | `easteregg` | Konami code, or `sudo hire bright` in the palette |
