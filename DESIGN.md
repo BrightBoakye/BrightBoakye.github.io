@@ -68,7 +68,7 @@ Add a line to `data/commands.yaml`. It appears in `help` and Tab completion by i
 
 ```yaml
 - { name: cv, help: Download my CV, url: /files/cv.pdf }
-- { name: motto, help: What I believe, text: Security is built, not bought. }
+- { name: motto, help: What I believe, text: "Security is built, not bought." }
 ```
 
 - `url` opens a page or address.
