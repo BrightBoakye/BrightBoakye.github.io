@@ -8,12 +8,12 @@
 {{- if not hugo.IsProduction }}
 <meta name="robots" content="noindex, nofollow">
 {{- end }}
-<title>{{ if .IsHome }}{{ site.Title }} | Cybersecurity and Security Engineering{{ else }}{{ .Title | default "Page not found" }} | {{ site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ site.Title }} · Security, Accra{{ else }}{{ .Title | default "Page not found" }} | {{ site.Title }}{{ end }}</title>
 {{- $summary := "" }}{{ if .IsPage }}{{ $summary = .Summary | plainify | htmlUnescape }}{{ end }}
 <meta name="description" content="{{ .Description | default $summary | default site.Params.description | strings.TrimSpace }}">
 <meta name="author" content="{{ site.Params.author }}">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#07080d">
+<meta name="theme-color" content="#0a0d14">
 <link rel="canonical" href="{{ .Params.canonicalURL | default .Permalink }}">
 {{- with resources.Get "js/theme-init.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
@@ -21,11 +21,6 @@
 {{ partialCached "templates/stylesheet.html" . site.Language.Lang }}
 {{- with resources.Get "js/site.js" | minify | fingerprint }}
 <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
-{{- end }}
-{{- if .IsHome }}
-{{- with resources.Get "js/terminal.js" | minify | fingerprint }}
-<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
-{{- end }}
 {{- end }}
 {{- if eq .Layout "search" }}
 {{- with resources.Get "js/fastsearch.js" | js.Build (dict "params" (dict "search" site.Params.search)) | minify | fingerprint }}

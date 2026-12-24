@@ -5,17 +5,13 @@
 {{- $latest := first 3 ($pinned.ByDate.Reverse | append (complement $pinned $all.ByDate.Reverse)) }}
 <div>
 <section class="profile-header">
-  <div class="profile-text">
-    <h1 class="glitch" data-text="{{ site.Params.author }}">{{ site.Params.author }}</h1>
-    <p class="tagline">{{ site.Params.tagline }}<span class="cursor" aria-hidden="true"></span></p>
-    <div class="intro">{{ range site.Params.intro }}<p>{{ . | markdownify }}</p>{{ end }}</div>
-    <p class="actions"><a class="btn btn-main" href="{{ (site.GetPage "/projects").RelPermalink }}">View projects</a><a class="btn" href="{{ (site.GetPage "/posts").RelPermalink }}">Read my writing</a></p>
-    {{ partial "links.html" (dict) }}
-  </div>
-  {{ partial "hero.html" (dict "folder" "home") }}
+  {{- with site.Params.photo }}<img class="photo" src="{{ . | relURL }}" alt="{{ site.Params.author }}" width="96" height="96">{{ end }}
+  <h1 class="glitch" data-text="{{ site.Params.author }}">{{ site.Params.author }}</h1>
+  <p class="tagline">{{ site.Params.tagline }}<span class="cursor" aria-hidden="true"></span></p>
+  <p class="role">{{ site.Params.role }}</p>
+  {{ partial "links.html" (dict) }}
 </section>
-
-{{ partial "terminal.html" (dict "posts" (first 5 $all.ByDate.Reverse)) }}
+{{ with site.Params.hero }}{{ partial "hero.html" . }}{{ end }}
 
 <section aria-labelledby="h-writing">
   <div class="section-head"><h2 id="h-writing"><span class="prompt" aria-hidden="true">&gt; </span>latest_writing</h2><a href="{{ (site.GetPage "/posts").RelPermalink }}">All writing</a></div>

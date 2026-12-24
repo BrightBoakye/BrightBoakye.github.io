@@ -84,15 +84,12 @@ New incident breakdowns include this line. Set the date to the day you last chec
 | Ventures | `data/ventures.yaml` |
 | "What I'm building toward" | `data/vision.yaml` |
 | About page | `content/about.md` |
-| Headline, introduction, LinkedIn, email | `hugo.yaml` |
-| Home and About pictures | Drop a file in `assets/hero/home/` or `assets/hero/about/` |
+| Tagline, LinkedIn, email, photo, home page picture | `hugo.yaml` |
 | Colours and look | `assets/css/extended/cyberpunk.css` |
 
-### Your picture or GIF
+### Home page picture or GIF (optional)
 
-Drop one file (GIF, image or short .webm/.mp4 clip) into `assets/hero/home/`. Any file name works. A tall 4:5 picture fits best. Keep it under about 2 MB, or phones will load it slowly. Describe it under `heroAlt` in `hugo.yaml`. Moving pictures get a pause button, and visitors who ask for less motion see a still frame.
-
-Use a picture you made or have permission to publish. Game screenshots and actors' faces belong to other people, and the site is public.
+Put the file in `static/images/`, then set `src` and `alt` under `hero` in `hugo.yaml`. For a GIF, also set `still` to an unmoving picture for visitors who prefer less motion. Keep it under about 2 MB. Use a picture you made or have permission to publish.
 
 ### Projects
 

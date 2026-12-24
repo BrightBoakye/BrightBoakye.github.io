@@ -42,11 +42,8 @@ markup:
 
 params:
   # --- Edit these ---------------------------------------------------------
-  tagline: Cybersecurity | Security Engineering | Technology & Innovation
-  intro: # one paragraph per line, shown under the name on the home page
-    - I am an early-career cybersecurity professional interested in security engineering, infrastructure security, AI and emerging technologies.
-    - My background includes cybersecurity training, practical penetration-testing labs, security assessments and building technology products.
-    - I am also the founder of [Seldrex](https://seldrex.com), a cybersecurity and AI technology initiative.
+  tagline: Securing fintech infrastructure, from Africa to the world
+  role: Founder @ Seldrex · Offensive security · Accra, Ghana
   description: >-
     Bright Boakye Dankwah is an early-career cybersecurity professional interested in
     security engineering, infrastructure security, AI and emerging technologies, and
@@ -57,11 +54,16 @@ params:
     seldrex: https://seldrex.com
     email: contact@seldrex.com # also used in security.txt
 
-  # Pictures go in assets/hero/home/ and assets/hero/about/ (any file name).
-  # Describe them here for people who use screen readers.
-  heroAlt:
-    home: ""
-    about: ""
+  # Home page visual. Put the file in static/images/ and set src, for example:
+  #   src: /images/hero.webm   (or .mp4, .gif, .webp, .jpg, .png)
+  # still: shown instead of a moving file to visitors who prefer reduced motion.
+  hero:
+    src: ""
+    still: ""
+    alt: ""
+    width: 1200
+    height: 500
+  photo: "" # optional profile photo, e.g. /images/bright.jpg
 
   # --- Site behaviour -----------------------------------------------------
   author: Bright Boakye Dankwah
