@@ -15,8 +15,9 @@ I am also the founder of [Seldrex](https://seldrex.com), a cybersecurity and AI 
 
 Before Seldrex I founded Virid Future, an agri-tech venture that applied AI to satellite images of farmland. It is currently on hold, and I plan to pivot it to sustainable energy in the future. You can read more on the [ventures page]({{< relref "/ventures" >}}).
 
-## Certifications
+## Certifications and training
 
-This list will be added soon.
+- **Cybersecurity Technician Diploma**, IPMC
+- **Certified Penetration Testing Specialist (CPTS)**, Hack The Box: in progress, with 98% of the study path complete
 
 ## Contact

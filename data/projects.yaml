@@ -12,7 +12,7 @@
   featured: true
 
 - name: Virid-Punk
-  description: Machine learning on satellite images for land cover, crop type and yield prediction.
+  description: A PyTorch model that identifies land use in satellite images, from crops to highways.
   tags: [Machine learning, Satellite data, Agri-tech]
   url: https://github.com/BrightBoakye/Virid-Punk
   featured: true

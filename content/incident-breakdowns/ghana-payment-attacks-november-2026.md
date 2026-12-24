@@ -2,9 +2,9 @@
 title: "Ghana's November 2026 payment attacks: what we know and what to fix"
 date: 2026-12-24T00:00:00Z
 categories: [incident-breakdowns]
-tags: [fintech, mobile-money, bog-cisd, ghana]
+tags: [fintech, mobile-money, ghana]
 summary: "Cyberattacks disrupted banking apps and mobile money across Ghana. Here is what has been reported, what is still unknown and what fintechs should do."
-draft: true
+draft: false
 pinned: true
 ---
 
@@ -50,7 +50,6 @@ For smaller payment providers in Ghana, the second step is a good place to start
 
 | Framework | Where to look |
 | :--- | :--- |
-| BoG CISD 2026 | Add the exact clauses on monitoring, incident response and third parties |
 | PCI DSS 4.0.1 | Requirement 10 (logging and monitoring) and 12.10 (incident response) |
 | ISO/IEC 27001:2022 | Annex A 5.7 (threat intelligence), 5.24 to 5.26 (incidents) and 8.16 (monitoring) |
 | NIST CSF 2.0 | DE.CM (continuous monitoring) and RS.MI (incident mitigation) |

@@ -25,10 +25,10 @@
 }
 @keyframes drift { to { transform: translateY(40px); } }
 
-/* ---- star mouse pointer. The normal pointer is used if the picture cannot load ---- */
-html[data-fx~="star"] { cursor: url("/cursors/star.png") 16 16, auto; cursor: image-set(url("/cursors/star.png") 1x, url("/cursors/star-2x.png") 2x) 16 16, auto; }
-html[data-fx~="star"] :is(a, button, summary, label):not(.img-full) { cursor: url("/cursors/star-link.png") 16 16, pointer; cursor: image-set(url("/cursors/star-link.png") 1x, url("/cursors/star-link-2x.png") 2x) 16 16, pointer; }
-html[data-fx~="star"] :is(input, .post-content p, .post-content li, .post-content pre) { cursor: text; }
+/* ---- sci-fi mouse pointer, and a target over links. The normal pointer is used if the picture cannot load ---- */
+html[data-fx~="pointer"] { cursor: url("/cursors/pointer.png") 3 3, auto; cursor: image-set(url("/cursors/pointer.png") 1x, url("/cursors/pointer-2x.png") 2x) 3 3, auto; }
+html[data-fx~="pointer"] :is(a, button, summary, label):not(.img-full) { cursor: url("/cursors/target.png") 16 16, pointer; cursor: image-set(url("/cursors/target.png") 1x, url("/cursors/target-2x.png") 2x) 16 16, pointer; }
+html[data-fx~="pointer"] :is(input, .post-content p, .post-content li, .post-content pre) { cursor: text; }
 
 /* ---- glitch name ---- */
 .glitch { position: relative; display: inline-block; }

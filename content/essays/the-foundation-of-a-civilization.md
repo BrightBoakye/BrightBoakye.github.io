@@ -4,7 +4,7 @@ date: 2026-12-24T00:00:00Z
 categories: [essays]
 tags: [technology, science, books, seldrex]
 summary: "What Isaac Asimov's Foundation novels taught me, and the story behind the name Seldrex."
-draft: true
+draft: false
 ---
 
 I have always had a great passion for technology and science, and I want to contribute greatly to the world through innovation and problem solving.
