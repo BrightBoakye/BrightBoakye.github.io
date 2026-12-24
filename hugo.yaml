@@ -1,4 +1,5 @@
-baseURL: https://brightboakye.github.io/
+# Used for local builds only. On Vercel, vercel-build.sh sets the real address.
+baseURL: https://brightboakye.vercel.app/
 title: Bright Boakye Dankwah
 locale: en
 theme: PaperMod
@@ -41,27 +42,26 @@ markup:
 
 params:
   # --- Edit these ---------------------------------------------------------
-  tagline: Securing fintech infrastructure, from Africa to the world
-  role: Founder @ Seldrex · Offensive security · Accra, Ghana
+  tagline: Cybersecurity | Security Engineering | Technology & Innovation
+  intro: # one paragraph per line, shown under the name on the home page
+    - I am an early-career cybersecurity professional interested in security engineering, infrastructure security, AI and emerging technologies.
+    - My background includes cybersecurity training, practical penetration-testing labs, security assessments and building technology products.
+    - I am also the founder of [Seldrex](https://seldrex.com), a cybersecurity and AI technology initiative.
   description: >-
-    Bright Boakye Dankwah is a security practitioner in Accra, Ghana and founder
-    of Seldrex, writing about cybersecurity and fintech security in Africa and beyond.
+    Bright Boakye Dankwah is an early-career cybersecurity professional interested in
+    security engineering, infrastructure security, AI and emerging technologies, and
+    the founder of Seldrex.
   links: # leave a link empty ("") to hide its icon
     linkedin: ""
     github: https://github.com/BrightBoakye
     seldrex: https://seldrex.com
     email: contact@seldrex.com # also used in security.txt
 
-  # Home page visual. Put the file in static/images/ and set src, for example:
-  #   src: /images/hero.webm   (or .mp4, .gif, .webp, .jpg, .png)
-  # still: shown instead of a moving file to visitors who prefer reduced motion.
-  hero:
-    src: ""
-    still: ""
-    alt: ""
-    width: 1200
-    height: 500
-  photo: "" # optional profile photo, e.g. /images/bright.jpg
+  # Pictures go in assets/hero/home/ and assets/hero/about/ (any file name).
+  # Describe them here for people who use screen readers.
+  heroAlt:
+    home: ""
+    about: ""
 
   # --- Site behaviour -----------------------------------------------------
   author: Bright Boakye Dankwah

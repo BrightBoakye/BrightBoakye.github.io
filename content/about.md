@@ -1,19 +1,15 @@
 ---
 title: About
 layout: about
-description: Security practitioner in Accra, Ghana and founder of Seldrex.
+description: Early-career cybersecurity professional and founder of Seldrex.
 hiddenInRss: true
-# Optional picture or looping clip, same options as "hero" in hugo.yaml:
-# hero:
-#   src: /images/about.webp
-#   alt: What the picture shows
-#   width: 1200
-#   height: 500
 ---
 
-I am a security practitioner based in Accra, Ghana, and the founder of [Seldrex](https://seldrex.com). My focus is offensive security and the systems that move money: banks, fintechs and mobile money.
+I am an early-career cybersecurity professional interested in security engineering, infrastructure security, AI and emerging technologies.
 
-On this site I break down security incidents in Ghana, across Africa and worldwide, publish technical write-ups, and write about tech and business.
+My background includes cybersecurity training, practical penetration-testing labs, security assessments and building technology products.
+
+I am also the founder of [Seldrex](https://seldrex.com), a cybersecurity and AI technology initiative.
 
 ## Background
 

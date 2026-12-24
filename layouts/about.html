@@ -1,7 +1,7 @@
 {{- define "main" }}
 <div>
 <header class="page-header"><h1><span class="prompt" aria-hidden="true">&gt; </span>{{ .Title }}</h1></header>
-{{ with .Params.hero }}{{ partial "hero.html" . }}{{ end }}
+{{ partial "hero.html" (dict "folder" "about") }}
 <div class="post-content md-content">{{ .Content }}
 <p>The best way to reach me is by email at <a href="mailto:{{ site.Params.links.email }}">{{ site.Params.links.email }}</a>.</p></div>
 {{ partial "links.html" (dict) }}
