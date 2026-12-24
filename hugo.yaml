@@ -65,6 +65,23 @@ params:
     height: 500
   photo: "" # optional profile photo, e.g. /images/bright.jpg
 
+  # --- Effects: true or false ---------------------------------------------
+  # Visitors who ask their device for reduced motion never see the moving ones.
+  effects:
+    boot: true       # terminal start-up, first visit to the home page only
+    typing: true     # tagline types itself
+    glitch: true     # colour split on the name
+    palette: true    # command palette (/ or Ctrl+K)
+    background: true # grid and scanlines
+    cursor: true     # grid lights up near the mouse (needs background)
+    hover: true      # glow and scramble on links
+    reveal: true     # sections appear while scrolling
+    easteregg: true  # Konami code, or "sudo hire bright" in the palette
+    statusbar: true  # line above the footer
+  status:
+    location: Accra, GH
+    activeSince: 2023 # used for "uptime"
+
   # --- Site behaviour -----------------------------------------------------
   author: Bright Boakye Dankwah
   mainSections: [incident-breakdowns, write-ups, essays]

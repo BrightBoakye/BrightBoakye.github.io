@@ -1,0 +1,11 @@
+{{- /* Status line. Worked out when the site is built, so it needs no tracking. */ -}}
+{{- $s := site.Params.status -}}
+{{- $posts := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse -}}
+{{- $years := sub now.Year (int $s.activeSince) -}}
+<ul class="status" aria-label="Site status">
+  <li>status: <b>online</b></li>
+  <li>location: {{ $s.location }}</li>
+  <li>last post: {{ with index $posts 0 }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.DateFormat }}</time>{{ else }}coming soon{{ end }}</li>
+  <li>uptime: {{ $years }} {{ cond (eq $years 1) "year" "years" }}</li>
+  <li><button type="button" id="motion-toggle">motion: on</button></li>
+</ul>

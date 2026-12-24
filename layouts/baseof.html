@@ -1,14 +1,20 @@
 <!DOCTYPE html>
-{{- /* Same as PaperMod's base page, plus an id on <main> so "Skip to content" works everywhere. */ -}}
-<html lang="{{ site.Language }}" data-theme="{{ site.Params.defaultTheme }}">
+{{- /* PaperMod's base page plus: an id on <main> for "Skip to content", and the effects layer. */ -}}
+{{- $fx := slice }}{{ range $name, $on := site.Params.effects }}{{ if $on }}{{ $fx = $fx | append $name }}{{ end }}{{ end -}}
+<html lang="{{ site.Language }}" data-theme="{{ site.Params.defaultTheme }}" data-fx="{{ delimit $fx " " }}"{{ if .IsHome }} data-home{{ end }}>
 <head>
   {{- partial "head.html" . }}
 </head>
 <body{{ if or (ne .Kind "page") (eq .Layout "search") }} class="list"{{ end }} id="top">
+  {{- if .IsHome }}{{ partial "fx/boot.html" . }}{{ end }}
+  {{- if site.Params.effects.background }}
+  <div class="fx-bg" aria-hidden="true"><div class="fx-grid"></div>{{ if site.Params.effects.cursor }}<div class="fx-light"></div>{{ end }}</div>
+  {{- end }}
   {{ partial "header.html" . }}
   <main class="main" id="main" tabindex="-1">
     {{- block "main" . }}{{ end }}
   </main>
   {{ partialCached "footer.html" . }}
+  {{- if site.Params.effects.palette }}{{ partialCached "fx/palette.html" . }}{{ end }}
 </body>
 </html>

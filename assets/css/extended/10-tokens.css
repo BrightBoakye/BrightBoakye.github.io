@@ -1,0 +1,59 @@
+/* Fonts and colour tokens. Change the look of the whole site here. */
+
+@font-face {
+  font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 100 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Inter"; src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+/* System fonts resized to match, so text does not jump when the real fonts arrive. */
+@font-face { font-family: "Mono Fallback"; src: local("Consolas"); size-adjust: 109%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Roboto"); size-adjust: 107%; ascent-override: 90%; descent-override: 22.5%; line-gap-override: 0%; }
+
+:root {
+  --mono: "JetBrains Mono", "Roboto Mono", "Mono Fallback", Menlo, "DejaVu Sans Mono", monospace;
+  --sans: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --radius: 0px;
+  --main-width: 760px;
+  --nav-width: 760px;
+  --cut: 14px;
+
+  /* light mode: "daylight terminal" */
+  --theme: #eef2f1;
+  --entry: #fafcfb;
+  --primary: #10181b;
+  --secondary: #46555b;
+  --tertiary: #b9c6c8;
+  --content: #1c272b;
+  --code-bg: #dfe7e6;
+  --code-block-bg: #11131a;
+  --border: #b4c5c8;
+  --neon: #00626f;         /* primary: links and buttons */
+  --neon-2: #b00b45;       /* secondary */
+  --spark: #5c5200;        /* small highlights and tags only */
+  --glow: rgba(0, 98, 111, .22);
+  --grid: rgba(0, 98, 111, .075);
+  --grid-bright: rgba(0, 98, 111, .3);
+  --scan: rgba(0, 40, 50, .022);
+}
+
+:root[data-theme="dark"] {
+  --theme: #0a0a0f;
+  --entry: #11131a;
+  --primary: #f4f6f8;
+  --secondary: #9ca8b6;
+  --tertiary: #2b3442;
+  --content: #e6e6e6;
+  --code-bg: #1a1e28;
+  --code-block-bg: #0e1017;
+  --border: #17434c;
+  --neon: #00f0ff;
+  --neon-2: #ff2a6d;
+  --spark: #f5f500;
+  --glow: rgba(0, 240, 255, .5);
+  --grid: rgba(0, 240, 255, .042);
+  --grid-bright: rgba(0, 240, 255, .3);
+  --scan: rgba(255, 255, 255, .016);
+}

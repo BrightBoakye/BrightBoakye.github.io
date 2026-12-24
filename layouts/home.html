@@ -7,7 +7,7 @@
 <section class="profile-header">
   {{- with site.Params.photo }}<img class="photo" src="{{ . | relURL }}" alt="{{ site.Params.author }}" width="96" height="96">{{ end }}
   <h1 class="glitch" data-text="{{ site.Params.author }}">{{ site.Params.author }}</h1>
-  <p class="tagline">{{ site.Params.tagline }}<span class="cursor" aria-hidden="true"></span></p>
+  <p class="tagline"><span class="tagline-text">{{ site.Params.tagline }}</span><span class="cursor" aria-hidden="true"></span></p>
   <p class="role">{{ site.Params.role }}</p>
   {{ partial "links.html" (dict) }}
 </section>
@@ -28,7 +28,7 @@
 </section>
 
 <section aria-labelledby="h-ventures">
-  <div class="section-head"><h2 id="h-ventures"><span class="prompt" aria-hidden="true">[ </span>ventures<span class="prompt" aria-hidden="true"> ]</span></h2><a href="{{ (site.GetPage "/ventures").RelPermalink }}">About the ventures</a></div>
+  <div class="section-head"><h2 id="h-ventures"><span class="prompt" aria-hidden="true">// </span>ventures</h2><a href="{{ (site.GetPage "/ventures").RelPermalink }}">About the ventures</a></div>
   <ul class="venture-rows">
     {{- range hugo.Data.ventures }}
     <li><a href="{{ .url }}" rel="noopener">{{ .name }}</a><span class="venture-summary">{{ .summary }}</span><span class="venture-years">{{ .years }}{{ if not .active }}, {{ .status | lower }}{{ end }}</span></li>

@@ -1,5 +1,6 @@
-{{- /* Replaces PaperMod's footer.html: its inline scripts live in assets/js/site.js instead. */ -}}
+{{- /* Replaces PaperMod's footer.html: its inline scripts are replaced by assets/js/. */ -}}
 <footer class="footer">
+  {{- if site.Params.effects.statusbar }}{{ partial "fx/status.html" . }}{{ end }}
   {{ partial "links.html" (dict "rss" true) }}
   <p>{{ replace site.Copyright "{year}" (string now.Year) }}</p>
   <p class="footer-credit">Built with <a href="https://gohugo.io/" rel="noopener">Hugo</a> and <a href="https://github.com/adityatelange/hugo-PaperMod" rel="noopener">PaperMod</a>. No trackers.</p>

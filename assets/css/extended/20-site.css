@@ -1,44 +1,4 @@
-/* Personal look on top of PaperMod. Loaded after the theme's own styles. */
-
-:root {
-  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "Roboto Mono", "DejaVu Sans Mono", monospace;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --radius: 0px;
-  --main-width: 760px;
-  --nav-width: 760px;
-  --cut: 14px;
-
-  /* light mode */
-  --theme: #f3f6f8;
-  --entry: #ffffff;
-  --primary: #10161f;
-  --secondary: #4c5a6b;
-  --tertiary: #c3ced8;
-  --content: #1d2631;
-  --code-bg: #e4eaef;
-  --code-block-bg: #10151f;
-  --border: #c9d3dc;
-  --neon: #006a78;
-  --neon-2: #a80f62;
-  --glow: transparent;
-  --texture: rgba(0, 90, 105, .045);
-}
-
-:root[data-theme="dark"] {
-  --theme: #0a0d14;
-  --entry: #10151f;
-  --primary: #eef3f7;
-  --secondary: #9aa8b8;
-  --tertiary: #2b3646;
-  --content: #d5dce4;
-  --code-bg: #1a2230;
-  --code-block-bg: #0e131c;
-  --border: #263142;
-  --neon: #2be4f0;
-  --neon-2: #ff5cab;
-  --glow: rgba(43, 228, 240, .45);
-  --texture: rgba(43, 228, 240, .028);
-}
+/* Layout and components. Colours come from 10-tokens.css. */
 
 /* ---- base ---- */
 body {
@@ -47,13 +7,7 @@ body {
   line-height: 1.65;
   color: var(--content);
 }
-body, body.list, [data-theme="dark"] body.list {
-  background: var(--theme);
-  background-image:
-    linear-gradient(var(--texture) 1px, transparent 1px),
-    linear-gradient(90deg, var(--texture) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
+body, body.list, [data-theme="dark"] body.list { background: var(--theme); }
 
 h1, h2, h3, h4, h5, h6, .meta, .role, .tagline, .menu, .logo, .filter, .chips,
 .section-head, .venture-years, .post-meta, .pager, .footer, .copy-code, .toc summary {
@@ -82,9 +36,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 /* ---- header ---- */
 .logo-mark { color: var(--neon); letter-spacing: .06em; font-size: 22px; }
-.theme-toggle { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-html:not(.js) .theme-toggle { display: none; }
+.logo-tools { display: inline-flex; }
+.icon-btn { padding: 0; color: var(--primary); min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+html:not(.js) .icon-btn { display: none; }
 .menu a { font-size: 15px; color: var(--secondary); }
+.icon-btn:hover { color: var(--neon); filter: drop-shadow(0 0 6px var(--glow)); }
 .menu a:hover, .menu a.active { color: var(--neon); text-shadow: 0 0 12px var(--glow); }
 .menu .active { font-weight: 600; text-decoration-color: var(--neon-2); }
 
@@ -101,21 +57,6 @@ html:not(.js) .theme-toggle { display: none; }
 .icon-links a { display: inline-flex; padding: 11px; color: var(--secondary); }
 .icon-links svg { width: 22px; height: 22px; }
 .icon-links a:hover { color: var(--neon); filter: drop-shadow(0 0 6px var(--glow)); }
-
-.glitch { position: relative; display: inline-block; }
-.glitch::before, .glitch::after {
-  content: attr(data-text);
-  content: attr(data-text) / "";
-  position: absolute; inset: 0; opacity: 0; pointer-events: none;
-}
-.glitch::before { color: var(--neon); }
-.glitch::after { color: var(--neon-2); }
-
-.hero-visual { margin: 28px 0 0; }
-.hero-visual img, .hero-visual video {
-  display: block; width: 100%; height: auto; border: 1px solid var(--border);
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
-}
 
 /* ---- sections and cards ---- */
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
@@ -148,10 +89,10 @@ html:not(.js) .theme-toggle { display: none; }
 .card-grid .card-text { font-size: 15px; }
 .meta { font-size: 13px; color: var(--secondary); margin-bottom: 6px; }
 .meta .cat { color: var(--neon); }
-.flag { color: var(--neon-2); }
+.flag { color: var(--spark); }
 .card .text-link { display: inline-block; margin-top: 10px; font-size: 15px; }
 .chips { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.chips li { font-size: 12px; line-height: 1.5; padding: 2px 8px; background: var(--code-bg); color: var(--secondary); }
+.chips li { font-size: 12px; line-height: 1.5; padding: 2px 8px; background: var(--code-bg); color: var(--spark); }
 .empty { color: var(--secondary); padding: 18px 0; }
 
 .venture-rows { list-style: none; padding: 0; margin: 0; }
@@ -160,7 +101,7 @@ html:not(.js) .theme-toggle { display: none; }
   padding: 12px 0; border-top: 1px solid var(--border);
 }
 .venture-rows li:last-child { border-bottom: 1px solid var(--border); }
-.venture-rows a { font-weight: 700; color: var(--neon); }
+.venture-rows a { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--neon); }
 .venture-summary { font-size: 16px; }
 .venture-years { font-size: 13px; color: var(--secondary); }
 .vision { max-width: 66ch; }
@@ -206,14 +147,14 @@ details .inner { margin: 0 1.4rem 0 1.6rem; font-size: 16px; }
 .align-left { text-align: left; } .align-center { text-align: center; } .align-right { text-align: right; }
 
 /* The theme's comment grey is too faint on this background. */
-.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf, .sd, .sh) { color: #929bb5; }
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf, .sd, .sh) { color: #98a1bb; }
 
 /* The theme shows this only on hover, which never happens on a phone. */
 .copy-code {
   display: block; top: 0; right: 0; min-height: 32px; padding: 0 12px;
   font-size: 12px; border-radius: 0; color: #d5dce4; background: #232d3c;
 }
-.copy-code:hover { color: #0a0d14; background: #2be4f0; }
+.copy-code:hover { color: #0a0a0f; background: #00f0ff; }
 
 /* ---- search, 404, footer ---- */
 .searchbox input { border: 1px solid var(--secondary); border-radius: 0; background: var(--entry); color: var(--primary); font-size: 17px; }
@@ -227,46 +168,12 @@ details .inner { margin: 0 1.4rem 0 1.6rem; font-size: 16px; }
 .footer .icon-links a { color: var(--secondary); }
 .footer .icon-links a:hover { color: var(--neon); }
 
-/* ---- motion: only for visitors who have not asked for less of it ---- */
-@media (prefers-reduced-motion: no-preference) {
-  .cursor { animation: blink 1.1s steps(1) infinite; }
-  .glitch::before { animation: glitch-a .45s steps(2) .3s 1; }
-  .glitch::after { animation: glitch-b .45s steps(2) .3s 1; }
-  .glitch:hover::before { animation: glitch-a-hover .45s steps(2) 1; }
-  .glitch:hover::after { animation: glitch-b-hover .45s steps(2) 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-@keyframes blink { 50% { opacity: 0; } }
-@keyframes glitch-a {
-  0% { opacity: .8; transform: translate(-3px, 1px); clip-path: inset(10% 0 60% 0); }
-  50% { opacity: .8; transform: translate(3px, -1px); clip-path: inset(55% 0 15% 0); }
-  100% { opacity: 0; transform: none; clip-path: inset(0); }
-}
-@keyframes glitch-b {
-  0% { opacity: .8; transform: translate(3px, -1px); clip-path: inset(60% 0 8% 0); }
-  50% { opacity: .8; transform: translate(-3px, 1px); clip-path: inset(15% 0 55% 0); }
-  100% { opacity: 0; transform: none; clip-path: inset(0); }
-}
-/* Same effect under new names, so hovering restarts it. */
-@keyframes glitch-a-hover {
-  0% { opacity: .8; transform: translate(-3px, 1px); clip-path: inset(10% 0 60% 0); }
-  50% { opacity: .8; transform: translate(3px, -1px); clip-path: inset(55% 0 15% 0); }
-  100% { opacity: 0; transform: none; clip-path: inset(0); }
-}
-@keyframes glitch-b-hover {
-  0% { opacity: .8; transform: translate(3px, -1px); clip-path: inset(60% 0 8% 0); }
-  50% { opacity: .8; transform: translate(-3px, 1px); clip-path: inset(15% 0 55% 0); }
-  100% { opacity: 0; transform: none; clip-path: inset(0); }
-}
-
 /* ---- small screens ---- */
 @media (max-width: 700px) {
   :root { --gap: 18px; }
   .header-nav { column-gap: 12px; }
   .logo { width: 100%; justify-content: space-between; }
-  .theme-toggle { margin-right: -13px; }
+  .logo-tools { margin-right: -13px; }
   .menu { width: 100%; justify-content: space-between; column-gap: 8px; line-height: 44px; }
   .menu a { font-size: 14px; }
   .card-grid { grid-template-columns: 1fr; }

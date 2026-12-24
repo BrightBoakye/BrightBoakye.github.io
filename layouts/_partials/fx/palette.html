@@ -1,0 +1,25 @@
+{{- /* Command palette. Commands come from data/commands.yaml. */ -}}
+{{- $links := site.Params.links -}}
+{{- $cmds := slice -}}
+{{- range hugo.Data.commands -}}
+  {{- $url := .url | default "" -}}{{- if hasPrefix $url "/" }}{{ $url = relURL (strings.TrimPrefix "/" $url) }}{{ end -}}
+  {{- with .link }}{{ $url = index $links . | default "" }}{{ end -}}
+  {{- if or $url .text (not .link) }}{{ $cmds = $cmds | append (dict "name" .name "help" .help "url" $url "text" (.text | default "")) }}{{ end -}}
+{{- end -}}
+{{- $contact := slice -}}
+{{- with $links.linkedin }}{{ $contact = $contact | append (dict "t" "LinkedIn" "u" .) }}{{ end -}}
+{{- with $links.github }}{{ $contact = $contact | append (dict "t" "GitHub" "u" .) }}{{ end -}}
+{{- with $links.seldrex }}{{ $contact = $contact | append (dict "t" "Seldrex" "u" .) }}{{ end -}}
+{{- with $links.email }}{{ $contact = $contact | append (dict "t" . "u" (printf "mailto:%s" .)) }}{{ end -}}
+<dialog class="palette" id="palette" aria-label="Command palette">
+  <div class="palette-body">
+    <div class="palette-bar"><span aria-hidden="true">guest@bbd</span><button type="button" id="palette-close">close</button></div>
+    <div class="palette-out" role="log" tabindex="0" aria-label="Output"></div>
+    <form class="palette-form"><label for="palette-in">&gt;<span class="sr-only"> Type a command</span></label>
+      <input id="palette-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="type help"></form>
+    <div class="palette-keys" role="group" aria-label="Commands">
+      {{- range slice "help" "about" "projects" "blog" "ventures" "contact" "theme" }}<button type="button" data-cmd="{{ . }}">{{ . }}</button>{{ end -}}
+    </div>
+  </div>
+  <script type="application/json" id="palette-data">{{ dict "commands" $cmds "contact" $contact "index" (relURL "index.json") | jsonify | safeJS }}</script>
+</dialog>

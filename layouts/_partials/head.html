@@ -13,13 +13,15 @@
 <meta name="description" content="{{ .Description | default $summary | default site.Params.description | strings.TrimSpace }}">
 <meta name="author" content="{{ site.Params.author }}">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0a0d14">
+<meta name="theme-color" content="#0a0a0f">
 <link rel="canonical" href="{{ .Params.canonicalURL | default .Permalink }}">
 {{- with resources.Get "js/theme-init.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
 {{- end }}
 {{ partialCached "templates/stylesheet.html" . site.Language.Lang }}
-{{- with resources.Get "js/site.js" | minify | fingerprint }}
+<link rel="preload" href="{{ "fonts/jetbrains-mono-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/inter-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- with resources.Get "js/main.js" | js.Build (dict "targetPath" "js/main.js" "minify" true) | fingerprint }}
 <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
 {{- end }}
 {{- if eq .Layout "search" }}

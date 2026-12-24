@@ -1,0 +1,13 @@
+# Commands for the command palette. Each one needs a name, a help text and one of:
+#   url:  a page on this site or a full address
+#   link: a name from params.links in hugo.yaml (hidden while that link is empty)
+#   text: a reply to print
+# Built in already: help, contact, search, theme, motion, clear, exit.
+- { name: home, help: Go to the home page, url: / }
+- { name: about, help: Who I am, url: /about/ }
+- { name: projects, help: Things I have built, url: /projects/ }
+- { name: blog, help: All my writing, url: /posts/ }
+- { name: ventures, help: Companies I have started, url: /ventures/ }
+- { name: linkedin, help: My LinkedIn profile, link: linkedin }
+- { name: github, help: My GitHub profile, link: github }
+- { name: seldrex, help: Visit Seldrex, link: seldrex }

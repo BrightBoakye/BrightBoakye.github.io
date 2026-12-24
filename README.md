@@ -85,7 +85,7 @@ New incident breakdowns include this line. Set the date to the day you last chec
 | "What I'm building toward" | `data/vision.yaml` |
 | About page | `content/about.md` |
 | Tagline, LinkedIn, email, photo, home page picture | `hugo.yaml` |
-| Colours and look | `assets/css/extended/cyberpunk.css` |
+| Colours, effects and command palette | See [DESIGN.md](DESIGN.md) |
 
 ### Home page picture or GIF (optional)
 
