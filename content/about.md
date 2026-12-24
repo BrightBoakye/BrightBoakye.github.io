@@ -13,7 +13,7 @@ I am also the founder of [Seldrex](https://seldrex.com), a cybersecurity and AI 
 
 ## Background
 
-Before Seldrex I founded Virid Future, an agri-tech venture that applied AI to satellite images of farmland. It is currently on hold. You can read more on the [ventures page]({{< relref "/ventures" >}}).
+Before Seldrex I founded Virid Future, an agri-tech venture that applied AI to satellite images of farmland. It is currently on hold, and I plan to pivot it to sustainable energy in the future. You can read more on the [ventures page]({{< relref "/ventures" >}}).
 
 ## Certifications
 
