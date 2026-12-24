@@ -74,7 +74,7 @@ Add a line to `data/commands.yaml`. It appears in `help` and Tab completion by i
 
 - `url` opens a page or address.
 - `text` prints a reply.
-- `link` uses an address from `params.links` in `hugo.yaml`. The command stays hidden while that link is empty, which is why `linkedin` does not show yet.
+- `link` uses an address from `params.links` in `hugo.yaml`. The command stays hidden while that link is empty.
 
 Built in already: `help`, `contact`, `search`, `theme`, `motion`, `clear` and `exit`. A command that needs its own code goes in the `builtIn` list in `assets/js/fx/palette.js`.
 

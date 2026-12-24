@@ -49,7 +49,7 @@ params:
     security engineering, infrastructure security, AI and emerging technologies, and
     the founder of Seldrex.
   links: # leave a link empty ("") to hide its icon
-    linkedin: ""
+    linkedin: https://www.linkedin.com/in/bright-boakye-d-21314a263/
     github: https://github.com/BrightBoakye
     seldrex: https://seldrex.com
     email: contact@seldrex.com # also used in security.txt
