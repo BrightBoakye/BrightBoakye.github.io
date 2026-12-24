@@ -1,0 +1,17 @@
+{{- /* Contact section. Text is in data/contact.yaml, addresses in params.links in hugo.yaml. */ -}}
+{{- $l := site.Params.links }}{{ with hugo.Data.contact }}
+<section class="contact" aria-labelledby="contact">
+  <div class="section-head"><h2 id="contact"><span class="prompt" aria-hidden="true">&gt; </span>contact</h2></div>
+  <p class="contact-intro">{{ .intro }}</p>
+  <ul class="card-grid">
+    {{- range .reasons }}
+    <li class="card-wrap"><article class="card">
+      <h3 class="card-title">{{ .title }}</h3>
+      <p class="card-text">{{ .text }}</p>
+      <a class="text-link" href="{{ printf "mailto:%s?subject=%s" $l.email (replace (urlquery .subject) "+" "%20") | safeURL }}">{{ .action }}</a>
+    </article></li>
+    {{- end }}
+  </ul>
+  <p class="contact-direct"><a href="mailto:{{ $l.email }}">{{ $l.email }}</a>{{ with $l.linkedin }}<a href="{{ . }}" rel="me noopener">LinkedIn</a>{{ end }}{{ with $l.github }}<a href="{{ . }}" rel="me noopener">GitHub</a>{{ end }}</p>
+</section>
+{{- end }}

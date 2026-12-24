@@ -84,6 +84,7 @@ New incident breakdowns include this line. Set the date to the day you last chec
 | Ventures | `data/ventures.yaml` |
 | "What I'm building toward" | `data/vision.yaml` |
 | About page | `content/about.md` |
+| Contact section | `data/contact.yaml` |
 | Tagline, LinkedIn, email, photo, home page picture | `hugo.yaml` |
 | Colours, effects and command palette | See [DESIGN.md](DESIGN.md) |
 

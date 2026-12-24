@@ -1,0 +1,16 @@
+# The contact section on the home and About pages.
+# "subject" is filled in for the visitor when they select the link.
+intro: Email is the best way to reach me. Tell me a little about what you need and I’ll take it from there.
+reasons:
+  - title: Hiring
+    text: Tell me about the role, the team and where it is based.
+    action: Email me about a role
+    subject: Role or opportunity
+  - title: Founders and fintechs
+    text: Tell me what you are building and what worries you about its security.
+    action: Email me about your product
+    subject: Security for our product
+  - title: Collaborations
+    text: Research, writing, talks and open-source work are all welcome.
+    action: Email me an idea
+    subject: Collaboration idea

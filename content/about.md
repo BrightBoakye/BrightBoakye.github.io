@@ -1,23 +1,27 @@
 ---
 title: About
 layout: about
-description: Early-career cybersecurity professional and founder of Seldrex.
+description: Cybersecurity professional, technology entrepreneur and founder of Seldrex, based in Accra, Ghana.
 hiddenInRss: true
 ---
 
-I am an early-career cybersecurity professional interested in security engineering, infrastructure security, AI and emerging technologies.
+I'm Bright Boakye Dankwah, a cybersecurity professional and technology entrepreneur based in Accra, Ghana.
 
-My background includes cybersecurity training, practical penetration-testing labs, security assessments and building technology products.
+I've always wanted to know how things work and to use technology to solve real problems. That led me into cybersecurity and entrepreneurship in 2021. Since then I've trained in penetration testing, [broken into lab machines and written up how]({{< relref "/write-ups/metasploitable2-walkthrough" >}}), and built [security tools]({{< relref "/projects" >}}).
 
-I am also the founder of [Seldrex](https://seldrex.com), a cybersecurity and AI technology initiative.
+My goal is to help build Africa's digital ecosystem, with technology made here.
 
-## Background
+## Ventures
 
-Before Seldrex I founded Virid Future, an agri-tech venture that applied AI to satellite images of farmland. It is currently on hold, and I plan to pivot it to sustainable energy in the future. You can read more on the [ventures page]({{< relref "/ventures" >}}).
+**[Seldrex](https://seldrex.com):** a cybersecurity and AI initiative working to strengthen Africa's digital economy, starting with Ghana's financial and fintech sector.
+
+**[Virid Future](https://github.com/BrightBoakye/VIRID-FUTURE):** an agri-tech venture that applied AI to satellite images of farmland. It's on hold, and I plan to pivot it to sustainable energy.
+
+## Science, technology and civilization
+
+Isaac Asimov's *Foundation* novels shaped how I see progress: science, art and technology are what civilizations are built on. [I wrote about that here]({{< relref "/essays/the-foundation-of-a-civilization" >}}).
 
 ## Certifications and training
 
-- **Cybersecurity Technician Diploma**, IPMC
-- **Certified Penetration Testing Specialist (CPTS)**, Hack The Box: in progress, with 98% of the study path complete
-
-## Contact
+- **Professional Diploma in Certified Cybersecurity Technician**, IPMC
+- **Certified Penetration Testing Specialist (CPTS)**, Hack The Box: in progress, 98% of the study path complete

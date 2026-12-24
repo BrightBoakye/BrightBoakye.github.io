@@ -1,24 +1,24 @@
 # One entry per project. The first three with "featured: true" show on the home page.
 - name: Cyber-Initiative-AI
-  description: Scans Firebase databases and web apps for security problems and writes PDF reports.
+  description: An AI-assisted security assessment tool that checks Firebase databases and web apps for common weaknesses, then produces a PDF report with an AI-written summary.
   tags: [Python, Firebase, Web security, APIs]
   url: https://github.com/BrightBoakye/Cyber-Initiative-AI
   featured: true
 
 - name: metasploitable2-pentest
-  description: A full penetration test of the Metasploitable2 lab machine, from enumeration to root.
+  description: A documented penetration test of a vulnerable lab machine, covering enumeration, five ways in and three routes to root access.
   tags: [Kali Linux, Nmap, Metasploit, Networking]
   url: https://github.com/BrightBoakye/metasploitable2-pentest
   featured: true
 
 - name: Virid-Punk
-  description: A PyTorch model that identifies land use in satellite images, from crops to highways.
+  description: A PyTorch image classifier that sorts satellite images into ten land types, including crops, forest, rivers and highways.
   tags: [Machine learning, Satellite data, Agri-tech, Leadership]
   url: https://github.com/BrightBoakye/Virid-Punk
   featured: true
 
 - name: Web-vulnerability-scanner
-  description: A web vulnerability scanner with a Streamlit interface.
+  description: A website scanner that crawls up to 20 pages, flags signs of SQL injection, cross-site scripting and exposed API keys, and exports PDF, JSON and HTML reports.
   tags: [Python, Streamlit, Web security]
   url: https://github.com/BrightBoakye/Web-vulnerability-scanner
   featured: false

@@ -45,7 +45,7 @@ params:
   tagline: Securing fintech infrastructure, from Africa to the world
   role: Founder @ Seldrex · Offensive security · Accra, Ghana
   description: >-
-    Bright Boakye Dankwah is an early-career cybersecurity professional interested in
+    Bright Boakye Dankwah is a cybersecurity professional interested in
     security engineering, infrastructure security, AI and emerging technologies, and
     the founder of Seldrex.
   links: # leave a link empty ("") to hide its icon
@@ -81,7 +81,7 @@ params:
     statusbar: true  # line above the footer
   status:
     location: Accra, GH
-    activeSince: 2023 # used for "uptime"
+    activeSince: 2021 # used for "uptime"
 
   # --- Site behaviour -----------------------------------------------------
   author: Bright Boakye Dankwah

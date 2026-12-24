@@ -106,6 +106,12 @@ html:not(.js) .icon-btn { display: none; }
 .venture-years { font-size: 13px; color: var(--secondary); }
 .vision { max-width: 66ch; }
 
+/* ---- contact ---- */
+.post-content + .contact { margin-top: 44px; }
+.contact-intro { max-width: 66ch; margin-bottom: 16px; }
+.contact-direct { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; font-family: var(--mono); font-size: 15px; }
+.contact-direct a { color: var(--neon); text-decoration: underline; text-underline-offset: .3em; overflow-wrap: anywhere; }
+
 .more { margin-top: 20px; }
 
 /* ---- lists ---- */
