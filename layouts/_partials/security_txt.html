@@ -1,0 +1,3 @@
+{{- /* Publishes /.well-known/security.txt. The expiry date moves forward on every deploy. */ -}}
+{{- $txt := printf "Contact: mailto:%s\nExpires: %s\nPreferred-Languages: en\nCanonical: %s\n" site.Params.links.email ((now.UTC.AddDate 0 11 0).Format "2006-01-02T00:00:00Z") ("/.well-known/security.txt" | absURL) -}}
+{{- ($txt | resources.FromString ".well-known/security.txt").Publish -}}

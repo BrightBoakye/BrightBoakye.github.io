@@ -1,0 +1,7 @@
+{{- /* Table of contents, on long posts only. */ -}}
+{{- if and (in site.Params.mainSections .Section) (gt .WordCount (int site.Params.tocMinWords)) (gt (len .Fragments.Headings) 0) }}
+<details class="toc" open>
+  <summary><span class="title">Contents</span></summary>
+  <div class="inner">{{ .TableOfContents }}</div>
+</details>
+{{- end }}

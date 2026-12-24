@@ -1,0 +1,11 @@
+{{- /* Structured data for search engines. */ -}}
+{{- $person := dict "@type" "Person" "name" site.Params.author "url" site.Home.Permalink -}}
+{{- if .IsHome -}}
+  {{- $same := slice -}}
+  {{- range slice site.Params.links.linkedin site.Params.links.github -}}{{- with . -}}{{- $same = $same | append . -}}{{- end -}}{{- end -}}
+  {{- $d := merge $person (dict "@context" "https://schema.org" "description" site.Params.description "sameAs" $same) -}}
+<script type="application/ld+json">{{ $d | jsonify | safeJS }}</script>
+{{- else if and .IsPage (in site.Params.mainSections .Section) -}}
+  {{- $d := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" (.Summary | plainify | htmlUnescape) "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "author" $person "mainEntityOfPage" .Permalink "wordCount" .WordCount -}}
+<script type="application/ld+json">{{ $d | jsonify | safeJS }}</script>
+{{- end -}}

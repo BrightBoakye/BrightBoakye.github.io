@@ -1,0 +1,22 @@
+# Shown in this order on the home page and on /ventures/.
+- name: Seldrex
+  years: 2026–present
+  status: Current
+  active: true
+  summary: Cybersecurity technology for Africa's digital economy.
+  description: >-
+    Seldrex is an AI and cybersecurity technology company building security and
+    resilience tools for Africa's digital economy, starting with fintech in Ghana.
+  url: https://seldrex.com
+  link_text: seldrex.com
+
+- name: Virid Future
+  years: "2023"
+  status: On hold
+  active: false
+  summary: Agri-tech using AI and satellite images.
+  description: >-
+    Virid Future is an agri-tech venture founded in 2023 that applied AI to
+    satellite images to help with crop classification and yield prediction.
+  url: https://github.com/BrightBoakye/VIRID-FUTURE
+  link_text: View on GitHub

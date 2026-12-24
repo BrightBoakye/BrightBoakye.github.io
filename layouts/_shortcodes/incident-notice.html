@@ -1,0 +1,3 @@
+{{- /* {{< incident-notice date="2026-12-24" >}} : date is the day you last checked the reporting. */ -}}
+{{- $date := .Get "date" | default .Page.Date | time.AsTime -}}
+<aside class="notice" aria-label="Notice"><p>Based only on public reporting as of <time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "2 January 2006" }}</time>. Not an accusation of negligence or wrongdoing.</p></aside>

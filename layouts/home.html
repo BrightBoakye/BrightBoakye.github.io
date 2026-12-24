@@ -1,0 +1,44 @@
+{{- define "main" }}
+{{- partial "security_txt.html" . }}
+{{- $all := where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{- $pinned := where $all "Params.pinned" true }}
+{{- $latest := first 3 ($pinned.ByDate.Reverse | append (complement $pinned $all.ByDate.Reverse)) }}
+<div>
+<section class="profile-header">
+  {{- with site.Params.photo }}<img class="photo" src="{{ . | relURL }}" alt="{{ site.Params.author }}" width="96" height="96">{{ end }}
+  <h1 class="glitch" data-text="{{ site.Params.author }}">{{ site.Params.author }}</h1>
+  <p class="tagline">{{ site.Params.tagline }}<span class="cursor" aria-hidden="true"></span></p>
+  <p class="role">{{ site.Params.role }}</p>
+  {{ partial "links.html" (dict) }}
+</section>
+{{ with site.Params.hero }}{{ partial "hero.html" . }}{{ end }}
+
+<section aria-labelledby="h-writing">
+  <div class="section-head"><h2 id="h-writing"><span class="prompt" aria-hidden="true">&gt; </span>latest_writing</h2><a href="{{ (site.GetPage "/posts").RelPermalink }}">All writing</a></div>
+  {{- if $latest }}
+  <ul class="card-list">{{ range $latest }}{{ partial "post_row.html" (dict "page" . "level" "h3") }}{{ end }}</ul>
+  {{- else }}
+  <p class="empty">First posts are on the way.</p>
+  {{- end }}
+</section>
+
+<section aria-labelledby="h-projects">
+  <div class="section-head"><h2 id="h-projects"><span class="prompt" aria-hidden="true">[ </span>projects<span class="prompt" aria-hidden="true"> ]</span></h2><a href="{{ (site.GetPage "/projects").RelPermalink }}">All projects</a></div>
+  <ul class="card-grid">{{ range first 3 (where hugo.Data.projects "featured" true) }}{{ partial "project_card.html" (dict "project" . "level" "h3") }}{{ end }}</ul>
+</section>
+
+<section aria-labelledby="h-ventures">
+  <div class="section-head"><h2 id="h-ventures"><span class="prompt" aria-hidden="true">[ </span>ventures<span class="prompt" aria-hidden="true"> ]</span></h2><a href="{{ (site.GetPage "/ventures").RelPermalink }}">About the ventures</a></div>
+  <ul class="venture-rows">
+    {{- range hugo.Data.ventures }}
+    <li><a href="{{ .url }}" rel="noopener">{{ .name }}</a><span class="venture-summary">{{ .summary }}</span><span class="venture-years">{{ .years }}{{ if not .active }}, {{ .status | lower }}{{ end }}</span></li>
+    {{- end }}
+  </ul>
+</section>
+
+<section aria-labelledby="h-vision">
+  <div class="section-head"><h2 id="h-vision"><span class="prompt" aria-hidden="true">&gt; </span>What I’m building toward</h2></div>
+  <p class="vision">{{ hugo.Data.vision.text }}</p>
+</section>
+</div>
+{{- end }}

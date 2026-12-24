@@ -1,0 +1,82 @@
+baseURL: https://brightboakye.github.io/
+title: Bright Boakye Dankwah
+locale: en
+theme: PaperMod
+copyright: "© {year} Bright Boakye Dankwah"
+
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+pagination:
+  pagerSize: 10
+
+# Every post lives at /posts/<file-name>/, whichever folder it is written in.
+permalinks:
+  page:
+    incident-breakdowns: /posts/:contentbasename/
+    write-ups: /posts/:contentbasename/
+    essays: /posts/:contentbasename/
+
+taxonomies:
+  category: categories
+  tag: tags
+
+outputs:
+  home: [HTML, RSS, JSON] # JSON is the search index
+
+menus:
+  main:
+    - { name: Writing, pageRef: /posts, weight: 10 }
+    - { name: Projects, pageRef: /projects, weight: 20 }
+    - { name: Ventures, pageRef: /ventures, weight: 30 }
+    - { name: About, pageRef: /about, weight: 40 }
+    - { name: Search, pageRef: /search, weight: 50 }
+
+markup:
+  highlight:
+    noClasses: false # colours come from the stylesheet, so the CSP can stay strict
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+
+params:
+  # --- Edit these ---------------------------------------------------------
+  tagline: Securing fintech infrastructure, from Africa to the world
+  role: Founder @ Seldrex · Offensive security · Accra, Ghana
+  description: >-
+    Bright Boakye Dankwah is a security practitioner in Accra, Ghana and founder
+    of Seldrex, writing about cybersecurity and fintech security in Africa and beyond.
+  links: # leave a link empty ("") to hide its icon
+    linkedin: ""
+    github: https://github.com/BrightBoakye
+    seldrex: https://seldrex.com
+    email: contact@seldrex.com # also used in security.txt
+
+  # Home page visual. Put the file in static/images/ and set src, for example:
+  #   src: /images/hero.webm   (or .mp4, .gif, .webp, .jpg, .png)
+  # still: shown instead of a moving file to visitors who prefer reduced motion.
+  hero:
+    src: ""
+    still: ""
+    alt: ""
+    width: 1200
+    height: 500
+  photo: "" # optional profile photo, e.g. /images/bright.jpg
+
+  # --- Site behaviour -----------------------------------------------------
+  author: Bright Boakye Dankwah
+  mainSections: [incident-breakdowns, write-ups, essays]
+  images: [/images/og-default.png] # picture used when a post without a cover is shared
+  tocMinWords: 400 # posts longer than this get a table of contents
+  defaultTheme: dark
+  label:
+    text: BBD
+  DateFormat: 2 Jan 2006
+  ShowReadingTime: true
+  ShowToc: true
+  ShowCodeCopyButtons: true
+  hideAuthor: true
+  cover:
+    linkFullImages: true
+  search:
+    fields: [title, summary, tags, categories, content]

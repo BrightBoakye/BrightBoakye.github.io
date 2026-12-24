@@ -1,0 +1,18 @@
+{{- /* Every image in a post links to its full-size file. */ -}}
+{{- $src := .Destination -}}{{- $w := "" -}}{{- $h := "" -}}
+{{- if not (urls.Parse $src).IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $src -}}
+  {{- $img := or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+  {{- with $img -}}
+    {{- $src = .RelPermalink -}}
+    {{- if in (slice "jpeg" "png" "gif" "webp" "bmp" "tiff") .MediaType.SubType -}}{{- $w = .Width -}}{{- $h = .Height -}}{{- end -}}
+  {{- else -}}
+    {{- $src = relURL (strings.TrimPrefix "/" $path) -}}
+    {{- $file := printf "static/%s" (strings.TrimPrefix "/" $path) -}}
+    {{- if and (fileExists $file) (in (slice ".jpg" ".jpeg" ".png" ".gif" ".webp") (path.Ext $file | lower)) -}}
+      {{- with images.Config $file -}}{{- $w = .Width -}}{{- $h = .Height -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<a class="img-full" href="{{ $src | safeURL }}"{{ if not .Text }} aria-label="Open image full size"{{ end }}><img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $w }} width="{{ . }}"{{ end }}{{ with $h }} height="{{ . }}"{{ end }} loading="lazy" decoding="async"></a>
+{{- /**/ -}}

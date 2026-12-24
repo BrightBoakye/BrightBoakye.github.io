@@ -1,0 +1,10 @@
+{{- $h := .level | default "h2" -}}
+{{- with .project }}
+<li class="card-wrap">
+  <article class="card">
+    {{ printf "<%s class=\"card-title\"><a href=\"%s\" rel=\"noopener\">%s</a></%s>" $h (.url | htmlEscape) (.name | htmlEscape) $h | safeHTML }}
+    <p class="card-text">{{ .description }}</p>
+    <ul class="chips" aria-label="Technologies">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
+  </article>
+</li>
+{{- end }}

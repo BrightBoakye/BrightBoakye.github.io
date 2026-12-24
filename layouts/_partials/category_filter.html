@@ -1,0 +1,8 @@
+{{- $cur := .RelPermalink -}}
+{{- $posts := (site.GetPage "/posts").RelPermalink -}}
+<nav class="filter" aria-label="Filter by category">
+  <a href="{{ $posts }}"{{ if eq $cur $posts }} aria-current="page"{{ end }}>All</a>
+  {{- range site.Params.mainSections }}{{ with site.GetPage (printf "/categories/%s" .) }}
+  <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+  {{- end }}{{ end }}
+</nav>

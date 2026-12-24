@@ -1,0 +1,6 @@
+{{- define "main" }}
+<div>
+<header class="page-header"><h1><span class="prompt" aria-hidden="true">&gt; </span>{{ .Title }}</h1><p class="post-description">{{ .Description }}</p></header>
+<ul class="card-list">{{ range hugo.Data.projects }}{{ partial "project_card.html" (dict "project" . "level" "h2") }}{{ end }}</ul>
+</div>
+{{- end }}

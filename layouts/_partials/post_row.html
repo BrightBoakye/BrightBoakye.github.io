@@ -1,0 +1,14 @@
+{{- /* One post in a list. Input: dict "page" and "level" (heading level). */ -}}
+{{- $h := .level | default "h2" -}}
+{{- with .page }}
+<li class="card-wrap">
+  <article class="card post-row">
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.DateFormat }}</time>
+      {{- range .GetTerms "categories" }} <span aria-hidden="true">/</span> <span class="cat">{{ .LinkTitle }}</span>{{ end }}
+      {{- if .Params.pinned }} <span class="flag">pinned</span>{{ end }}
+      {{- if .Draft }} <span class="flag">draft</span>{{ end }}</p>
+    {{ printf "<%s class=\"card-title\"><a href=\"%s\">%s</a></%s>" $h .RelPermalink (.Title | htmlEscape) $h | safeHTML }}
+    <p class="card-text">{{ .Summary | plainify | htmlUnescape | truncate 200 }}</p>
+  </article>
+</li>
+{{- end }}

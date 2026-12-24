@@ -1,0 +1,15 @@
+{{- /* Hero visual. Input: a map with src, still, alt, width, height. Prints nothing when src is empty. */ -}}
+{{- if .src -}}
+{{- $ext := path.Ext .src | lower -}}
+<figure class="hero-visual">
+  {{- if in (slice ".webm" ".mp4") $ext }}
+  <video class="js-loop" src="{{ .src | relURL }}" muted loop playsinline preload="metadata"{{ with .still }} poster="{{ . | relURL }}"{{ end }}{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }} aria-label="{{ .alt }}"></video>
+  {{- else }}
+  <picture>
+    {{- with .still }}<source media="(prefers-reduced-motion: reduce)" srcset="{{ . | relURL }}">{{ end -}}
+    <img src="{{ .src | relURL }}" alt="{{ .alt }}"{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }} decoding="async">
+  </picture>
+  {{- end }}
+</figure>
+{{- if and (eq $ext ".gif") (not .still) }}{{ warnf "hero: %q is a GIF without a 'still' image, so it keeps moving for visitors who asked for reduced motion" .src }}{{ end }}
+{{- end -}}

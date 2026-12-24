@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+{{- /* Same as PaperMod's base page, plus an id on <main> so "Skip to content" works everywhere. */ -}}
+<html lang="{{ site.Language }}" data-theme="{{ site.Params.defaultTheme }}">
+<head>
+  {{- partial "head.html" . }}
+</head>
+<body{{ if or (ne .Kind "page") (eq .Layout "search") }} class="list"{{ end }} id="top">
+  {{ partial "header.html" . }}
+  <main class="main" id="main" tabindex="-1">
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{ partialCached "footer.html" . }}
+</body>
+</html>

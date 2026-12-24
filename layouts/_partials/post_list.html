@@ -1,0 +1,23 @@
+{{- /* Heading, category filter, posts and paging. Input: dict "page" and "posts". */ -}}
+{{- $pager := .page.Paginate (.posts.ByDate.Reverse) -}}
+{{- with .page }}
+<header class="page-header">
+  <h1><span class="prompt" aria-hidden="true">&gt; </span>{{ .Title }}</h1>
+  {{- with .Description }}<p class="post-description">{{ . }}</p>{{ end }}
+</header>
+{{ partial "category_filter.html" . }}
+{{- end }}
+{{- if $pager.Pages }}
+<ul class="card-list">
+  {{- range $pager.Pages }}{{ partial "post_row.html" (dict "page" . "level" "h2") }}{{ end }}
+</ul>
+{{- else }}
+<p class="empty">Nothing published here yet. New posts are on the way.</p>
+{{- end }}
+{{- if gt $pager.TotalPages 1 }}
+<nav class="pager" aria-label="Pages">
+  {{- if $pager.HasPrev }}<a href="{{ $pager.Prev.URL }}" rel="prev">Newer posts</a>{{ end }}
+  <span>Page {{ $pager.PageNumber }} of {{ $pager.TotalPages }}</span>
+  {{- if $pager.HasNext }}<a href="{{ $pager.Next.URL }}" rel="next">Older posts</a>{{ end }}
+</nav>
+{{- end }}

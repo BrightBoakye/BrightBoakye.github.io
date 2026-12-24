@@ -1,0 +1,36 @@
+{{- /* Replaces PaperMod's head.html: no inline scripts or styles, so the CSP can be strict. */ -}}
+<meta charset="utf-8">
+{{- $connect := cond hugo.IsProduction "'self'" "'self' ws: wss:" }}
+{{- $csp := printf "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src %s; manifest-src 'self'; base-uri 'none'; form-action 'none'" $connect }}
+<meta http-equiv="Content-Security-Policy" content="{{ $csp }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{{- if not hugo.IsProduction }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
+<title>{{ if .IsHome }}{{ site.Title }} · Security, Accra{{ else }}{{ .Title | default "Page not found" }} | {{ site.Title }}{{ end }}</title>
+{{- $summary := "" }}{{ if .IsPage }}{{ $summary = .Summary | plainify | htmlUnescape }}{{ end }}
+<meta name="description" content="{{ .Description | default $summary | default site.Params.description | strings.TrimSpace }}">
+<meta name="author" content="{{ site.Params.author }}">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0d14">
+<link rel="canonical" href="{{ .Params.canonicalURL | default .Permalink }}">
+{{- with resources.Get "js/theme-init.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{ partialCached "templates/stylesheet.html" . site.Language.Lang }}
+{{- with resources.Get "js/site.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{- if eq .Layout "search" }}
+{{- with resources.Get "js/fastsearch.js" | js.Build (dict "params" (dict "search" site.Params.search)) | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{- end }}
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="{{ site.Title }}">
+{{- partial "templates/opengraph.html" . }}
+{{- partial "templates/twitter_cards.html" . }}
+{{- partial "schema.html" . }}
